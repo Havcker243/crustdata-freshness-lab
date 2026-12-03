@@ -6,11 +6,13 @@
   <meta name="description" content="Explore a proposed benchmark for how quickly indexed B2B profiles reflect verified job changes.">
   <title>Freshness Lab — Person-profile benchmark</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./benchmark.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#">Freshness<span>Lab</span></a>
     <nav aria-label="Main navigation">
+      <a href="#try">Try the benchmark</a>
       <a href="#evidence">Pilot evidence</a>
       <a href="#method">Method</a>
       <a href="https://github.com/Havcker243/crustdata-freshness-lab">Code</a>
@@ -23,7 +25,7 @@
           <p class="eyebrow">Person-profile freshness benchmark</p>
           <h1 id="headline">When does a job change show up in the data?</h1>
           <p class="lead">A proposed way to compare how quickly indexed B2B profiles reflect verified job changes, starting with executive appointments documented in SEC filings.</p>
-          <a class="button" href="#evidence">Explore the pilot evidence</a>
+          <a class="button" href="#try">Try the benchmark</a>
         </div>
         <aside class="example" aria-label="Real example: FedEx CFO appointment">
           <p class="eyebrow">One event, two dates</p>
@@ -36,6 +38,38 @@
           <a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">Read the FedEx filing</a>
         </aside>
       </div>
+    </section>
+    <section id="try" class="content" aria-labelledby="try-heading">
+      <p class="eyebrow">Interactive benchmark</p>
+      <h2 id="try-heading">See what each profile gets right</h2>
+      <p class="section-intro">Pick an appointment. For each snapshot, record whether the profile was found and whether its current employer and title match the filing.</p>
+      <form id="benchmark">
+        <div class="bench-actions">
+          <label>Verified event
+            <select id="event">
+              <option value="2026-11-30">Jamere Jackson · FedEx · Nov 30, 2026</option>
+              <option value="2026-12-01">Brian Mulroy · Dynatrace · Dec 1, 2026</option>
+              <option value="2027-02-03">Claire Bramley · PayPal · Feb 3, 2027</option>
+              <option value="2027-03-01">Kevin Dillon · Bristol Myers Squibb · Mar 1, 2027</option>
+            </select>
+          </label>
+          <button type="button" class="secondary" id="sample">Load synthetic example</button>
+        </div>
+        <p id="input-source">Enter your own observations or load the example.</p>
+        <div class="table-wrap">
+          <table class="benchmark-table">
+            <thead><tr><th scope="col">Snapshot date</th><th scope="col">Provider A</th><th scope="col">Provider B</th><th scope="col">Action</th></tr></thead>
+            <tbody id="snapshots"></tbody>
+          </table>
+        </div>
+        <div class="bench-actions">
+          <button type="button" class="secondary" id="add-snapshot">Add snapshot</button>
+          <button class="button" type="submit">Run comparison</button>
+        </div>
+      </form>
+      <p id="bench-message" role="status"></p>
+      <div id="bench-results" class="bench-results" hidden></div>
+      <button id="export-results" class="secondary" type="button" hidden>Download results as JSON</button>
     </section>
     <section id="evidence" class="content">
       <div class="section-heading">

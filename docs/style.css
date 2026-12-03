@@ -43,6 +43,22 @@ nav a { font-weight: 650; font-size: .9375rem; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; }
 .status { background: #e7efe9; border: 1px solid var(--line); border-radius: 1.5rem; padding: .3rem .85rem; font-weight: 650; font-size: .875rem; }
 .section-intro { margin-top: .8rem; color: var(--muted); }
+.bench-actions { display: flex; align-items: end; flex-wrap: wrap; gap: .7rem; margin-block: 1rem; }
+.bench-actions label { display: grid; gap: .25rem; max-width: 100%; font-weight: 650; }
+.bench-actions select { max-width: 100%; }
+button, select, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #587e17; outline-offset: 3px; }
+button.button { border: 1px solid var(--green); }
+.secondary, select, input { color: var(--ink); background: white; border: 1px solid #6d8a80; border-radius: .4rem; padding: .4rem .55rem; }
+.secondary:hover { background: #eaf2ed; }
+.table-wrap { overflow-x: auto; }
+.benchmark-table { border-collapse: collapse; width: 100%; text-align: left; }
+.benchmark-table th, .benchmark-table td { padding: .55rem; border-bottom: 1px solid var(--line); }
+.bench-results:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-block: .75rem; }
+.bench-results article { background: white; border: 1px solid var(--line); border-radius: .65rem; padding: 1rem; }
+.bench-results p { margin-top: .45rem; }
+#input-source, #bench-message { color: var(--muted); }
 .event-list { margin-block: 1.4rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: white; }
 details + details { border-top: 1px solid var(--line); }
 summary { padding: .75rem 1.1rem; cursor: pointer; }
