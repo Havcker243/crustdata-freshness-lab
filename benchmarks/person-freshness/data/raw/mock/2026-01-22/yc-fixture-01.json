@@ -1,0 +1,24 @@
+{
+  "provider": "mock",
+  "fetched_at": "2026-12-03T08:34:05.855233Z",
+  "matched": true,
+  "match_status": "matched",
+  "current": {
+    "title": "Previous Role",
+    "company_name": "Previous Bigco",
+    "company_domain": "previousbigco.example",
+    "start_date": null,
+    "end_date": null
+  },
+  "past": [],
+  "updated_at": "2026-01-22T00:00:00Z",
+  "cost": {
+    "unit": "credits",
+    "amount": 1.0
+  },
+  "meta": {
+    "latency_ms": 10,
+    "response_received_at": "2026-12-03T08:34:05.855242Z",
+    "notes": null
+  }
+}

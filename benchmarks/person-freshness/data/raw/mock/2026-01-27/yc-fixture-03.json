@@ -1,0 +1,24 @@
+{
+  "provider": "mock",
+  "fetched_at": "2026-12-03T08:34:06.013561Z",
+  "matched": true,
+  "match_status": "matched",
+  "current": {
+    "title": "Founder",
+    "company_name": "Fixture Health",
+    "company_domain": "fixturehealth.example",
+    "start_date": "2026-01-20",
+    "end_date": null
+  },
+  "past": [],
+  "updated_at": "2026-01-27T00:00:00Z",
+  "cost": {
+    "unit": "credits",
+    "amount": 1.0
+  },
+  "meta": {
+    "latency_ms": 10,
+    "response_received_at": "2026-12-03T08:34:06.013567Z",
+    "notes": null
+  }
+}

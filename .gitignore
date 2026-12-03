@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project outputs
+results/
+*.csv
+*.json
+!tests/**/*.json
+!frontend/**/*.json
+!benchmarks/**/data/**/*.json
+!benchmarks/**/data/**/*.jsonl
+
+# Node (for later frontend phase)
+node_modules/
+.next/
+out/
+
+# Docker
+.docker/

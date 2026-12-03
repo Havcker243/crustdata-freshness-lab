@@ -1,0 +1,36 @@
+{
+  "provider": "mock",
+  "run_date": "2026-01-22",
+  "panel_size": 3,
+  "matched": 3,
+  "reflected_within_7d": 0.0,
+  "reflected_within_30d": 0.0,
+  "reflected_within_90d": 0.0,
+  "lag_p50_days": null,
+  "lag_p90_days": null,
+  "cost_total": 3.0,
+  "cost_unit": "credits",
+  "per_event": [
+    {
+      "event_id": "yc-fixture-01",
+      "matched": true,
+      "reflected": false,
+      "reflected_at": null,
+      "lag_days": null
+    },
+    {
+      "event_id": "yc-fixture-02",
+      "matched": true,
+      "reflected": false,
+      "reflected_at": null,
+      "lag_days": null
+    },
+    {
+      "event_id": "yc-fixture-03",
+      "matched": true,
+      "reflected": false,
+      "reflected_at": null,
+      "lag_days": null
+    }
+  ]
+}

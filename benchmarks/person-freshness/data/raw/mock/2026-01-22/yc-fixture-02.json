@@ -1,0 +1,18 @@
+{
+  "provider": "mock",
+  "fetched_at": "2026-12-03T08:34:05.856703Z",
+  "matched": true,
+  "match_status": "matched",
+  "current": null,
+  "past": [],
+  "updated_at": "2026-01-22T00:00:00Z",
+  "cost": {
+    "unit": "credits",
+    "amount": 1.0
+  },
+  "meta": {
+    "latency_ms": 10,
+    "response_received_at": "2026-12-03T08:34:05.856709Z",
+    "notes": null
+  }
+}

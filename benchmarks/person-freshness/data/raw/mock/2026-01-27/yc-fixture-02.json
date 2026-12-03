@@ -1,0 +1,24 @@
+{
+  "provider": "mock",
+  "fetched_at": "2026-12-03T08:34:06.012446Z",
+  "matched": true,
+  "match_status": "matched",
+  "current": {
+    "title": "Founder, CTO",
+    "company_name": "Fixture Robotics",
+    "company_domain": "fixturerobotics.example",
+    "start_date": "2026-01-20",
+    "end_date": null
+  },
+  "past": [],
+  "updated_at": "2026-01-27T00:00:00Z",
+  "cost": {
+    "unit": "credits",
+    "amount": 1.0
+  },
+  "meta": {
+    "latency_ms": 10,
+    "response_received_at": "2026-12-03T08:34:06.012453Z",
+    "notes": null
+  }
+}
