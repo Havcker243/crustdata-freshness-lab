@@ -161,3 +161,74 @@ exportButton.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 addRow(eventSelect.value);
+
+const simSteps = [
+  { date: "Nov 29, 2026 · Day −1", a: "previous", b: "early",
+    explanation: "Provider B shows the new role before its effective date. Advance to see when each profile first shows a correct current role." },
+  { date: "Dec 2, 2026 · Day 2", a: "previous", b: "previous",
+    explanation: "Both indexed profiles still show the previous employer, two days after the FedEx role began." },
+  { date: "Dec 5, 2026 · Day 5", a: "correct", b: "previous",
+    explanation: "Provider A first shows the right employer and title. Provider B still shows the previous role." },
+  { date: "Dec 9, 2026 · Day 9", a: "correct", b: "correct",
+    explanation: "Both are now correct. Provider A was first observed on day 5 and Provider B on day 9. Its early match did not count as a post-event observation." },
+];
+const simSlider = document.querySelector("#sim-step");
+const simPlay = document.querySelector("#sim-play");
+const simNext = document.querySelector("#sim-next");
+const simDate = document.querySelector("#sim-date");
+const simTruth = document.querySelector("#sim-truth-role");
+const simExplanation = document.querySelector("#sim-explanation");
+const simCards = [document.querySelector("#sim-a"), document.querySelector("#sim-b")];
+let simTimer;
+
+function showStep(index) {
+  const step = simSteps[index];
+  simSlider.value = index;
+  simDate.textContent = step.date;
+  simTruth.textContent = index === 0 ? "CFO appointment announced" : "Chief Financial Officer";
+  [step.a, step.b].forEach((status, provider) => {
+    const card = simCards[provider];
+    card.dataset.status = status;
+    card.querySelector("h2").textContent = status === "previous" ? "AutoZone" : "FedEx";
+    card.querySelector("strong").textContent = {
+      previous: index === 0 ? "Previous role still shown" : "Employer missing the change",
+      early: "Marked current too early",
+      correct: "Employer and title match",
+    }[status];
+  });
+  simExplanation.textContent = step.explanation;
+  simNext.disabled = index === simSteps.length - 1;
+}
+
+function stopSimulation() {
+  clearInterval(simTimer);
+  simTimer = undefined;
+  simPlay.textContent = Number(simSlider.value) === simSteps.length - 1
+    ? "Replay simulation" : "Play simulation";
+}
+
+simSlider.addEventListener("input", () => {
+  showStep(Number(simSlider.value));
+  stopSimulation();
+});
+simNext.addEventListener("click", () => {
+  showStep(Number(simSlider.value) + 1);
+  stopSimulation();
+});
+simPlay.addEventListener("click", () => {
+  if (simTimer !== undefined) {
+    stopSimulation();
+    return;
+  }
+  if (Number(simSlider.value) === simSteps.length - 1) showStep(0);
+  else showStep(Number(simSlider.value) + 1);
+  if (simNext.disabled) {
+    stopSimulation();
+    return;
+  }
+  simPlay.textContent = "Pause simulation";
+  simTimer = setInterval(() => {
+    showStep(Number(simSlider.value) + 1);
+    if (simNext.disabled) stopSimulation();
+  }, 1500);
+});

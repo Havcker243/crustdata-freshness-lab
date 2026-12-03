@@ -81,3 +81,21 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
   h1 { max-width: 14ch; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.simulator { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; padding-block: clamp(1.75rem, 4vw, 3.5rem); }
+.simulator h1 { max-width: 18ch; font-size: clamp(2.3rem, 5vw, 4.35rem); }
+.simulation-controls { display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; margin: 1.15rem 0; }
+.simulation-controls button { border: 1px solid var(--lime); }
+.sim-button { background: transparent; color: white; border-radius: .45rem; padding: .65rem .9rem; }
+.sim-button:disabled { opacity: .55; cursor: default; }
+.sim-scrubber { display: flex; gap: .5rem; align-items: center; }
+.sim-scrubber input { padding: 0; accent-color: var(--lime); }
+#sim-date { font-variant-numeric: tabular-nums; font-weight: 650; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+.sim-card { padding: .9rem 1rem; background: #16453c; border: 1px solid #638c7f; border-radius: .8rem; }
+.sim-card .eyebrow { margin-bottom: .4rem; }
+.sim-card h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.sim-card a { color: var(--lime); }
+.sim-card strong { display: inline-block; margin-top: .45rem; color: #ffe09b; }
+.sim-card[data-status="correct"] strong { color: var(--lime); }
+.sim-explainer { color: #dcece5; margin-top: .85rem; }

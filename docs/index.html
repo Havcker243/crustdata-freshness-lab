@@ -12,31 +12,46 @@
   <header class="site-header">
     <a class="brand" href="#">Freshness<span>Lab</span></a>
     <nav aria-label="Main navigation">
-      <a href="#try">Try the benchmark</a>
+      <a href="#demo">Run the simulation</a>
+      <a href="#try">Test your data</a>
       <a href="#evidence">Pilot evidence</a>
       <a href="#method">Method</a>
       <a href="https://github.com/Havcker243/crustdata-freshness-lab">Code</a>
     </nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="headline">
-      <div class="hero-inner">
-        <div>
-          <p class="eyebrow">Person-profile freshness benchmark</p>
-          <h1 id="headline">When does a job change show up in the data?</h1>
-          <p class="lead">A proposed way to compare how quickly indexed B2B profiles reflect verified job changes, starting with executive appointments documented in SEC filings.</p>
-          <a class="button" href="#try">Try the benchmark</a>
+    <section id="demo" class="hero" aria-labelledby="headline">
+      <div class="simulator">
+        <p class="eyebrow">Simulation · Fictional provider responses</p>
+        <h1 id="headline">Watch a job change reach two providers</h1>
+        <div class="simulation-controls">
+          <button type="button" class="button" id="sim-play">Play simulation</button>
+          <button type="button" class="sim-button" id="sim-next">Next snapshot</button>
+          <label class="sim-scrubber">Snapshot <input type="range" id="sim-step" min="0" max="3" value="0"></label>
+          <output id="sim-date" for="sim-step">Nov 29, 2026 · Day −1</output>
         </div>
-        <aside class="example" aria-label="Real example: FedEx CFO appointment">
-          <p class="eyebrow">One event, two dates</p>
-          <h2>Jamere Jackson joins FedEx as CFO</h2>
-          <dl class="dates">
-            <div><dt>Announced</dt><dd>Oct 26, 2026</dd></div>
-            <div><dt>Role effective</dt><dd>Nov 30, 2026</dd></div>
-          </dl>
-          <p>The announcement came 35 days before the role began. A current-role benchmark needs to distinguish those dates.</p>
-          <a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">Read the FedEx filing</a>
-        </aside>
+        <div class="sim-grid" id="sim-cards" aria-live="polite">
+          <article class="sim-card">
+            <p class="eyebrow">Ground truth · SEC filing</p>
+            <h2>Jamere Jackson</h2>
+            <p id="sim-truth-role">CFO appointment announced</p>
+            <p>FedEx · effective Nov 30, 2026</p>
+            <a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">Read the filing</a>
+          </article>
+          <article class="sim-card" id="sim-a">
+            <p class="eyebrow">Provider A · Simulated</p>
+            <h2>AutoZone</h2>
+            <p>Chief Financial Officer</p>
+            <strong>Previous role still shown</strong>
+          </article>
+          <article class="sim-card" id="sim-b">
+            <p class="eyebrow">Provider B · Simulated</p>
+            <h2>FedEx</h2>
+            <p>Chief Financial Officer</p>
+            <strong>Marked current too early</strong>
+          </article>
+        </div>
+        <p class="sim-explainer" id="sim-explanation">Provider B shows the new role before its effective date. Advance to see when each profile first shows a correct current role.</p>
       </div>
     </section>
     <section id="try" class="content" aria-labelledby="try-heading">
