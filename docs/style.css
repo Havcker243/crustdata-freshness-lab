@@ -91,8 +91,29 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
 .sim-scrubber { display: flex; gap: .5rem; align-items: center; }
 .sim-scrubber input { padding: 0; accent-color: var(--lime); }
 #sim-date { font-variant-numeric: tabular-nums; font-weight: 650; }
-.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+.sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8rem; }
 .sim-card { padding: .9rem 1rem; background: #16453c; border: 1px solid #638c7f; border-radius: .8rem; }
+.sim-source { grid-column: 1 / -1; justify-self: center; text-align: center; min-width: min(100%, 19rem); }
+.sim-beams { width: 100%; height: 3.25rem; grid-column: 1 / -1; overflow: visible; }
+.sim-beams path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.beam-track { stroke: #6a9386; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.sim-grid[data-b="early"] .beam-b { stroke: #ffe09b; }
+.sim-grid[data-a="correct"] .beam-a, .sim-grid[data-b="correct"] .beam-b {
+  stroke: var(--lime);
+  stroke-dasharray: none;
+}
+.beam-pulse { stroke: white; stroke-width: 3; stroke-dasharray: 17 100; stroke-dashoffset: 17; opacity: 0; }
+.sim-grid[data-arrival="a"] .pulse-a, .sim-grid[data-arrival="b"] .pulse-b {
+  animation: beam-arrival 750ms ease-out;
+}
+@keyframes beam-arrival {
+  0% { stroke-dashoffset: 17; opacity: 1; }
+  85% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-grid[data-arrival] .beam-pulse { animation: none; }
+}
 .sim-card .eyebrow { margin-bottom: .4rem; }
 .sim-card h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .sim-card a { color: var(--lime); }

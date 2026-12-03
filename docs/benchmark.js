@@ -178,6 +178,7 @@ const simNext = document.querySelector("#sim-next");
 const simDate = document.querySelector("#sim-date");
 const simTruth = document.querySelector("#sim-truth-role");
 const simExplanation = document.querySelector("#sim-explanation");
+const simGrid = document.querySelector("#sim-cards");
 const simCards = [document.querySelector("#sim-a"), document.querySelector("#sim-b")];
 let simTimer;
 
@@ -186,6 +187,9 @@ function showStep(index) {
   simSlider.value = index;
   simDate.textContent = step.date;
   simTruth.textContent = index === 0 ? "CFO appointment announced" : "Chief Financial Officer";
+  simGrid.dataset.a = step.a;
+  simGrid.dataset.b = step.b;
+  simGrid.dataset.arrival = index === 2 ? "a" : index === 3 ? "b" : "";
   [step.a, step.b].forEach((status, provider) => {
     const card = simCards[provider];
     card.dataset.status = status;

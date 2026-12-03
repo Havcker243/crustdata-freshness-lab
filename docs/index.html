@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore a proposed benchmark for how quickly indexed B2B profiles reflect verified job changes.">
   <title>Freshness Lab — Person-profile benchmark</title>
-  <link rel="stylesheet" href="./style.css?v=simulation-1">
-  <script src="./benchmark.js?v=simulation-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=beam-1">
+  <script src="./benchmark.js?v=beam-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,14 +30,21 @@
           <label class="sim-scrubber">Snapshot <input type="range" id="sim-step" min="0" max="3" value="0"></label>
           <output id="sim-date" for="sim-step">Nov 29, 2026 · Day −1</output>
         </div>
-        <div class="sim-grid" id="sim-cards" aria-live="polite">
-          <article class="sim-card">
+        <div class="sim-grid" id="sim-cards" data-a="previous" data-b="early" aria-live="polite">
+          <article class="sim-card sim-source">
             <p class="eyebrow">Ground truth · SEC filing</p>
             <h2>Jamere Jackson</h2>
             <p id="sim-truth-role">CFO appointment announced</p>
             <p>FedEx · effective Nov 30, 2026</p>
             <a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">Read the filing</a>
           </article>
+          <!-- Dependency-free adaptation of Magic UI's Animated Beam. -->
+          <svg class="sim-beams" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true">
+            <path class="beam-track beam-a" d="M300 0 C300 34 150 18 150 54" pathLength="100"/>
+            <path class="beam-track beam-b" d="M300 0 C300 34 450 18 450 54" pathLength="100"/>
+            <path class="beam-pulse pulse-a" d="M300 0 C300 34 150 18 150 54" pathLength="100"/>
+            <path class="beam-pulse pulse-b" d="M300 0 C300 34 450 18 450 54" pathLength="100"/>
+          </svg>
           <article class="sim-card" id="sim-a">
             <p class="eyebrow">Provider A · Simulated</p>
             <h2>AutoZone</h2>
