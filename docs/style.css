@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #142c30;
+  --muted: #455e61;
+  --paper: #f7faf8;
+  --deep: #0b302b;
+  --lime: #c9ef89;
+  --line: #ccdcd4;
+  --green: #14594c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--green); text-underline-offset: .23em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #587e17; outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: 600; line-height: 1.08; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.9rem, 6.2vw, 5.7rem); max-width: 11ch; }
+h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+.site-header, .hero-inner, .content, footer { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-block: 1rem; flex-wrap: wrap; }
+.brand { text-decoration: none; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.brand span { margin-left: .2em; color: var(--green); }
+nav { display: flex; gap: .35rem 1.35rem; flex-wrap: wrap; }
+nav a { font-weight: 650; font-size: .9375rem; }
+.hero { background: var(--deep); color: #f9fffc; }
+.hero-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.eyebrow { font-size: .875rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: .65rem; }
+.hero .eyebrow { color: var(--lime); }
+.lead { max-width: 45ch; color: #dcece5; font-size: 1.125rem; margin: 1.15rem 0 1.55rem; }
+.button { display: inline-block; background: var(--lime); color: #163629; padding: .65rem 1.1rem; border-radius: .45rem; font-weight: 750; text-decoration: none; }
+.button:hover { background: #d9f7ae; }
+.example { padding: clamp(1.1rem, 4vw, 2rem); background: #16453c; border: 1px solid #4b776b; border-radius: 1rem; }
+.example h2 { font-size: clamp(1.65rem, 3.1vw, 2.4rem); }
+.example p:not(.eyebrow) { color: #dcece5; margin-bottom: .9rem; }
+.example a { color: var(--lime); }
+.hero a:focus-visible { outline-color: var(--lime); }
+.dates { display: flex; flex-wrap: wrap; gap: .7rem 1.7rem; margin-block: 1.15rem; padding-block: .7rem; border-block: 1px solid #638c7f; }
+.dates dt { font-size: .875rem; color: #dcece5; }
+.dates dd { font-weight: 750; }
+.content { padding-block: clamp(2.5rem, 6vw, 4.8rem); scroll-margin-top: 1rem; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; }
+.status { background: #e7efe9; border: 1px solid var(--line); border-radius: 1.5rem; padding: .3rem .85rem; font-weight: 650; font-size: .875rem; }
+.section-intro { margin-top: .8rem; color: var(--muted); }
+.event-list { margin-block: 1.4rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: white; }
+details + details { border-top: 1px solid var(--line); }
+summary { padding: .75rem 1.1rem; cursor: pointer; }
+summary > span { display: inline-grid; vertical-align: middle; padding-left: .25rem; }
+summary time { margin-left: clamp(.5rem, 4vw, 2rem); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; display: inline-block; }
+.company { color: var(--muted); }
+.details { margin: 0 1.3rem 1rem 2.3rem; max-width: 66ch; }
+.details a { display: inline-block; margin-top: .35rem; }
+.text-link { font-weight: 650; }
+.method { background: #eaf2ed; }
+.method-grid { margin-top: 1.35rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); }
+.method-grid > div { border-top: 2px solid var(--green); padding-top: .75rem; }
+.method-grid p, .method-note { color: var(--muted); }
+.method-note { margin: 1.4rem 0 .45rem; }
+.review { max-width: 70rem; }
+.review p { margin-block: .75rem 1.2rem; max-width: 62ch; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.1rem; }
+@media (max-width: 48rem) {
+  .hero-inner, .method-grid { grid-template-columns: 1fr; }
+  h1 { max-width: 14ch; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

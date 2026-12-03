@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a proposed benchmark for how quickly indexed B2B profiles reflect verified job changes.">
+  <title>Freshness Lab — Person-profile benchmark</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">Freshness<span>Lab</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#evidence">Pilot evidence</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/Havcker243/crustdata-freshness-lab">Code</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Person-profile freshness benchmark</p>
+          <h1 id="headline">When does a job change show up in the data?</h1>
+          <p class="lead">A proposed way to compare how quickly indexed B2B profiles reflect verified job changes, starting with executive appointments documented in SEC filings.</p>
+          <a class="button" href="#evidence">Explore the pilot evidence</a>
+        </div>
+        <aside class="example" aria-label="Real example: FedEx CFO appointment">
+          <p class="eyebrow">One event, two dates</p>
+          <h2>Jamere Jackson joins FedEx as CFO</h2>
+          <dl class="dates">
+            <div><dt>Announced</dt><dd>Oct 26, 2026</dd></div>
+            <div><dt>Role effective</dt><dd>Nov 30, 2026</dd></div>
+          </dl>
+          <p>The announcement came 35 days before the role began. A current-role benchmark needs to distinguish those dates.</p>
+          <a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">Read the FedEx filing</a>
+        </aside>
+      </div>
+    </section>
+    <section id="evidence" class="content">
+      <div class="section-heading">
+        <div><p class="eyebrow">Ground truth</p><h2>Four appointments to test</h2></div>
+        <span class="status">Provider snapshots collected: 0</span>
+      </div>
+      <p class="section-intro">Effective dates are from the filings. Expand an appointment to see what a provider’s profile would need to show.</p>
+      <div class="event-list">
+        <details data-event="sec-8k-fedex-jamere-jackson-cfo">
+          <summary><span><strong>Jamere Jackson</strong><span class="company">FedEx</span></span><time datetime="2026-11-30">Nov 30, 2026</time></summary>
+          <div class="details"><p>The indexed profile should show FedEx and the CFO role as current. The previous CFO role was at AutoZone. The published effective date establishes when the new role began.</p><a href="https://www.sec.gov/Archives/edgar/data/1048911/000110465926118604/tm2628225d1_8k.htm">FedEx 8-K</a></div>
+        </details>
+        <details data-event="sec-8k-dynatrace-brian-mulroy-cfo">
+          <summary><span><strong>Brian Mulroy</strong><span class="company">Dynatrace</span></span><time datetime="2026-12-01">Dec 1, 2026</time></summary>
+          <div class="details"><p>The indexed profile should show Dynatrace and the CFO role as current. The filing identifies Semrush as his previous employer.</p><a href="https://www.sec.gov/Archives/edgar/data/1773383/000177338326000072/dt-20261128.htm">Dynatrace 8-K</a></div>
+        </details>
+        <details data-event="sec-8k-paypal-claire-bramley-cfo">
+          <summary><span><strong>Claire Bramley</strong><span class="company">PayPal</span></span><time datetime="2027-02-03">Feb 3, 2027</time></summary>
+          <div class="details"><p>This appointment is a candidate for a before-and-after check. A baseline taken before February 3 can establish whether a provider marks a future CFO role as current.</p><a href="https://www.sec.gov/Archives/edgar/data/1633917/000119312526469335/d196713d8k.htm">PayPal 8-K</a></div>
+        </details>
+        <details data-event="sec-8k-bristol-myers-squibb-kevin-dillon-cfo">
+          <summary><span><strong>Kevin Dillon</strong><span class="company">Bristol Myers Squibb</span></span><time datetime="2027-03-01">Mar 1, 2027</time></summary>
+          <div class="details"><p>This is an internal promotion. The company stays the same, so the benchmark must inspect the title attached to the current role.</p><a href="https://www.sec.gov/Archives/edgar/data/14272/000114036126045300/ef20086209_8k.htm">Bristol Myers Squibb 8-K</a></div>
+        </details>
+      </div>
+      <a class="text-link" href="https://github.com/Havcker243/crustdata-freshness-lab/blob/main/benchmarks/person-freshness/data/ground_truth/sec_8k/events.jsonl">View the pilot dataset in the repository</a>
+    </section>
+    <section id="method" class="method">
+      <div class="content">
+        <p class="eyebrow">Proposed measurement</p>
+        <h2>What would count as a result?</h2>
+        <div class="method-grid">
+          <div><h3>Use the same panel</h3><p>Identify the same people across providers and query their indexed profiles on the same schedule.</p></div>
+          <div><h3>Check the current role</h3><p>Verify employer and title together. Record each observation and use the first matching snapshot to bound detection lag.</p></div>
+          <div><h3>Report coverage and cost</h3><p>Show early matches, unmatched profiles, and changes still missing at the cutoff alongside lag and query cost.</p></div>
+        </div>
+        <p class="method-note">The pilot focuses on indexed profiles. Live retrieval and change notifications need their own evaluation because they answer different freshness questions.</p>
+        <a href="https://github.com/Havcker243/crustdata-freshness-lab/tree/main/benchmarks/person-freshness">Read the benchmark methodology</a>
+      </div>
+    </section>
+    <section class="content review">
+      <h2>What would make this useful to your team?</h2>
+      <p>We’re looking for feedback from data engineers and benchmark maintainers. Which role changes are worth measuring, and would the results inform an engineering or customer decision?</p>
+      <a class="button" href="https://github.com/Havcker243/crustdata-freshness-lab/issues">Share feedback on GitHub</a>
+    </section>
+  </main>
+  <footer>Independent benchmark proposal · Pilot panel assembled December 3, 2026</footer>
+</body>
+</html>
