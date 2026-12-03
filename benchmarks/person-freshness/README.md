@@ -142,6 +142,14 @@ ground-truth events, then emits
 above. `src/report.py` prints the comparison table and a per-provider
 lag distribution.
 
+From the benchmark directory, run
+`python -m src.history --provider mock --through 2026-02-25` to score across
+saved runs. This reports the first matching snapshot for each event, the
+last prior post-event snapshot without a match, and any early matches.
+Missing files are treated as unobserved. The committed mock data reports
+7 days of first-observed lag for all three events, even with the later
+February snapshot included.
+
 ## Reproducibility
 
 - All fetched data is committed under `data/raw/` to let anyone re-run

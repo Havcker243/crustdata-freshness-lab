@@ -180,7 +180,45 @@ const simTruth = document.querySelector("#sim-truth-role");
 const simExplanation = document.querySelector("#sim-explanation");
 const simGrid = document.querySelector("#sim-cards");
 const simCards = [document.querySelector("#sim-a"), document.querySelector("#sim-b")];
+const simLog = document.querySelector("#sim-log");
+const simCorrectCount = document.querySelector("#sim-correct-count");
+const simEarlyCount = document.querySelector("#sim-early-count");
+const simFirstSeen = [document.querySelector("#sim-first-a"), document.querySelector("#sim-first-b")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let simTimer;
+
+function updateReadout(index) {
+  const visible = simSteps.slice(0, index + 1);
+  const counts = [
+    [simCorrectCount, Number(visible.at(-1).a === "correct") + Number(visible.at(-1).b === "correct")],
+    [simEarlyCount, visible.reduce((sum, step) => sum + Number(step.a === "early") + Number(step.b === "early"), 0)],
+  ];
+  for (const [element, count] of counts) {
+    if (element.textContent === String(count)) continue;
+    element.textContent = count;
+    if (!reducedMotion.matches) {
+      element.animate([{ opacity: 0.45, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], 260);
+    }
+  }
+  for (const [i, key] of ["a", "b"].entries()) {
+    const first = visible.find(step => step[key] === "correct");
+    simFirstSeen[i].textContent = first ? first.date.split(" · Day ")[1] + " days" : "—";
+  }
+  const latest = document.createElement("li");
+  appendText(latest, "strong", visible.at(-1).date);
+  const labels = { previous: "Previous role", early: "Early current-role flag", correct: "Matches filing" };
+  appendText(latest, "span", "A: " + labels[visible.at(-1).a] + " · B: " + labels[visible.at(-1).b]);
+  while (simLog.children.length > index + 1) simLog.lastElementChild.remove();
+  if (simLog.children.length === index + 1) return;
+  // Build earlier log entries if the slider jumps over snapshots.
+  for (const step of visible.slice(simLog.children.length, -1)) {
+    const item = document.createElement("li");
+    appendText(item, "strong", step.date);
+    appendText(item, "span", "A: " + labels[step.a] + " · B: " + labels[step.b]);
+    simLog.append(item);
+  }
+  simLog.append(latest);
+}
 
 function showStep(index) {
   const step = simSteps[index];
@@ -202,6 +240,7 @@ function showStep(index) {
   });
   simExplanation.textContent = step.explanation;
   simNext.disabled = index === simSteps.length - 1;
+  updateReadout(index);
 }
 
 function stopSimulation() {
@@ -236,3 +275,4 @@ simPlay.addEventListener("click", () => {
     if (simNext.disabled) stopSimulation();
   }, 1500);
 });
+showStep(0);

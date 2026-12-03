@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore a proposed benchmark for how quickly indexed B2B profiles reflect verified job changes.">
   <title>Freshness Lab — Person-profile benchmark</title>
-  <link rel="stylesheet" href="./style.css?v=beam-1">
-  <script src="./benchmark.js?v=beam-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=observatory-1">
+  <script src="./benchmark.js?v=observatory-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -59,6 +59,21 @@
           </article>
         </div>
         <p class="sim-explainer" id="sim-explanation">Provider B shows the new role before its effective date. Advance to see when each profile first shows a correct current role.</p>
+        <div class="sim-readout">
+          <section class="sim-metrics" aria-labelledby="sim-metrics-title">
+            <h2 id="sim-metrics-title">Simulation results</h2>
+            <dl>
+              <div><dt>Correct profiles after start</dt><dd><span id="sim-correct-count">0</span><small> / 2</small></dd></div>
+              <div><dt>Early current-role flags</dt><dd id="sim-early-count">1</dd></div>
+              <div><dt>Provider A first seen</dt><dd id="sim-first-a">—</dd></div>
+              <div><dt>Provider B first seen</dt><dd id="sim-first-b">—</dd></div>
+            </dl>
+          </section>
+          <section class="sim-history" aria-labelledby="sim-history-title">
+            <h2 id="sim-history-title">Snapshot log</h2>
+            <ol id="sim-log"></ol>
+          </section>
+        </div>
       </div>
     </section>
     <section id="try" class="content" aria-labelledby="try-heading">
@@ -71,6 +86,8 @@
             <select id="event">
               <option value="2026-11-30">Jamere Jackson · FedEx · Nov 30, 2026</option>
               <option value="2026-12-01">Brian Mulroy · Dynatrace · Dec 1, 2026</option>
+              <option value="2026-11-23">Andrea James · Insight Molecular Diagnostics · Nov 23, 2026</option>
+              <option value="2026-12-01">Richard Shorten · BNB Plus · Dec 1, 2026</option>
               <option value="2027-02-03">Claire Bramley · PayPal · Feb 3, 2027</option>
               <option value="2027-03-01">Kevin Dillon · Bristol Myers Squibb · Mar 1, 2027</option>
             </select>
@@ -95,10 +112,15 @@
     </section>
     <section id="evidence" class="content">
       <div class="section-heading">
-        <div><p class="eyebrow">Ground truth</p><h2>Four appointments to test</h2></div>
+        <div><p class="eyebrow">Ground truth</p><h2>Six appointments to test</h2></div>
         <span class="status">Provider snapshots collected: 0</span>
       </div>
       <p class="section-intro">Effective dates are from the filings. Expand an appointment to see what a provider’s profile would need to show.</p>
+      <div class="evidence-summary">
+        <section><strong>4 effective by Dec 3</strong><p>Start recording snapshots. The first check can show present-day coverage and put an upper bound on lag if a role is already correct.</p></section>
+        <section><strong>2 upcoming transitions</strong><p>Capture baseline profiles before the role starts so early updates can be distinguished from timely ones.</p></section>
+        <section><strong>0 provider snapshots</strong><p>The SEC filings verify the events. Provider measurements are pending.</p></section>
+      </div>
       <div class="event-list">
         <details data-event="sec-8k-fedex-jamere-jackson-cfo">
           <summary><span><strong>Jamere Jackson</strong><span class="company">FedEx</span></span><time datetime="2026-11-30">Nov 30, 2026</time></summary>
@@ -107,6 +129,14 @@
         <details data-event="sec-8k-dynatrace-brian-mulroy-cfo">
           <summary><span><strong>Brian Mulroy</strong><span class="company">Dynatrace</span></span><time datetime="2026-12-01">Dec 1, 2026</time></summary>
           <div class="details"><p>The indexed profile should show Dynatrace and the CFO role as current. The filing identifies Semrush as his previous employer.</p><a href="https://www.sec.gov/Archives/edgar/data/1773383/000177338326000072/dt-20261128.htm">Dynatrace 8-K</a></div>
+        </details>
+        <details data-event="sec-8k-insight-molecular-andrea-james-coo">
+          <summary><span><strong>Andrea James</strong><span class="company">Insight Molecular Diagnostics</span></span><time datetime="2026-11-23">Nov 23, 2026</time></summary>
+          <div class="details"><p>James added the COO role while remaining CFO. A profile listing only CFO would preserve the old title and miss the new responsibility.</p><a href="https://www.sec.gov/Archives/edgar/data/1642380/000149315226053996/form8-k.htm">Insight Molecular Diagnostics 8-K</a></div>
+        </details>
+        <details data-event="sec-8k-bnb-plus-richard-shorten-ceo">
+          <summary><span><strong>Richard Shorten</strong><span class="company">BNB Plus</span></span><time datetime="2026-12-01">Dec 1, 2026</time></summary>
+          <div class="details"><p>BNB Plus announced the appointment one day after it took effect. Shorten was already board chair. This case tests whether a provider finds the new CEO role and makes the effective-date and public-announcement clocks visibly different.</p><a href="https://www.sec.gov/Archives/edgar/data/744452/000110465926133814/tm2630858d1_8k.htm">BNB Plus 8-K</a></div>
         </details>
         <details data-event="sec-8k-paypal-claire-bramley-cfo">
           <summary><span><strong>Claire Bramley</strong><span class="company">PayPal</span></span><time datetime="2027-02-03">Feb 3, 2027</time></summary>
